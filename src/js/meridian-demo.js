@@ -59,6 +59,7 @@
     signups7: last7, signupsDelta: (last7 - prev7) / prev7,
     activation: actNow, activationDelta: (actNow - actPrev) / actPrev,
     mrr: mrr, trialRate: trialRate, convRate: convRate, convDelta: convRate - convPrev,
+    waitlist: { total: 1200 + Math.round(last7 * 0.4), thisWeek: Math.round(last7 * 0.3) },
     weeklySignups: weeklySignups, weeklyDau: weeklyDau, planMix: [{ name: 'Starter', share: 0.68 }, { name: 'Scale', share: 0.28 }, { name: 'Enterprise', share: 0.04 }]
   };
 

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/effects.css">
+  <style>html{overflow-x:clip}</style>
   <script src="src/js/armature.js" defer></script>
   <script src="src/js/meridian-demo.js" defer></script>
 </head>
@@ -39,10 +40,10 @@
         </a>
         <nav class="nav__links" aria-label="Primary">
           <a class="nav__link" href="app.html">Demo</a>
-          <a class="nav__link" href="app.html">Demo</a>
-      <a class="nav__link" href="#features">Product</a>
-          <a class="nav__link" href="#metrics">Metrics</a>
+          <a class="nav__link" href="#features">Product</a>
+          <a class="nav__link hide-md" href="#metrics">Metrics</a>
           <a class="nav__link" href="#pricing">Pricing</a>
+          <a class="nav__link" href="#waitlist">Waitlist</a>
           <a class="nav__link" href="#faq">FAQ</a>
         </nav>
         <div class="nav__actions">
@@ -59,9 +60,11 @@
       </div>
     </div>
     <div class="nav__panel" id="nav-panel" data-nav-panel>
+      <a class="nav__link" href="app.html">Demo</a>
       <a class="nav__link" href="#features">Product</a>
       <a class="nav__link" href="#metrics">Metrics</a>
       <a class="nav__link" href="#pricing">Pricing</a>
+      <a class="nav__link" href="#waitlist">Waitlist</a>
       <a class="nav__link" href="#faq">FAQ</a>
       <div class="btn-group" style="margin-top:var(--sp-4);">
         <a class="btn btn--primary btn--block" href="app.html">Try the demo</a>
@@ -174,22 +177,27 @@
     <!-- Metrics -->
     <section class="section section--tight" id="metrics">
       <div class="container">
+          <p class="eyebrow" data-reveal style="margin-bottom:var(--sp-4)">Live from the demo workspace · <a class="accent-text" href="app.html">ask it yourself</a></p>
         <div class="stats" data-reveal data-stagger>
           <div class="stat">
-            <p class="stat__value" data-count="420" data-suffix="M">420M</p>
-            <p class="stat__label">Events processed per day</p>
+            <p class="stat__value" data-live="dau">—</p>
+            <p class="stat__label">Daily active users</p>
+            <p class="mono" data-live-delta="dau" style="margin:8px 0 0;font-size:11px;color:var(--ink-3)">—</p>
           </div>
           <div class="stat">
-            <p class="stat__value" data-count="86" data-suffix="%">86%</p>
-            <p class="stat__label">Of questions answered without a ticket</p>
+            <p class="stat__value" data-live="signups">—</p>
+            <p class="stat__label">Signups this week</p>
+            <p class="mono" data-live-delta="signups" style="margin:8px 0 0;font-size:11px;color:var(--ink-3)">—</p>
           </div>
           <div class="stat">
-            <p class="stat__value" data-count="1.4" data-decimals="1" data-suffix="s">1.4s</p>
-            <p class="stat__label">Median time to first insight</p>
+            <p class="stat__value" data-live="activation">—</p>
+            <p class="stat__label">Activation rate</p>
+            <p class="mono" data-live-delta="activation" style="margin:8px 0 0;font-size:11px;color:var(--ink-3)">—</p>
           </div>
           <div class="stat">
-            <p class="stat__value" data-count="11" data-suffix="k">11k</p>
-            <p class="stat__label">Teams shipping with Meridian</p>
+            <p class="stat__value" data-live="mrr">—</p>
+            <p class="stat__label">Monthly recurring revenue</p>
+            <p class="mono" data-live-delta="mrr" style="margin:8px 0 0;font-size:11px;color:var(--ink-3)">—</p>
           </div>
         </div>
       </div>
@@ -401,7 +409,7 @@
                 <li>Email alerts</li>
               </ul>
               <div class="price-card__cta">
-                <a class="btn btn--secondary btn--block" href="#">Start free</a>
+                <a class="btn btn--secondary btn--block" href="#waitlist">Join the waitlist</a>
               </div>
             </article>
             <article class="price-card price-card--featured" data-reveal>
@@ -421,7 +429,7 @@
                 <li>Warehouse sync, both directions</li>
               </ul>
               <div class="price-card__cta">
-                <a class="btn btn--primary btn--block" href="#">Start 14-day trial</a>
+                <a class="btn btn--primary btn--block" href="#waitlist">Get early access</a>
               </div>
             </article>
             <article class="price-card" data-reveal>
@@ -437,9 +445,34 @@
                 <li>99.95% uptime SLA</li>
               </ul>
               <div class="price-card__cta">
-                <a class="btn btn--secondary btn--block" href="#">Talk to sales</a>
+                <a class="btn btn--secondary btn--block" href="#waitlist">Talk to sales</a>
               </div>
             </article>
+          </div>
+        </div>
+        <p class="caption" style="margin:var(--sp-5) 0 0;text-align:center" data-live-line="pricing">—</p>
+      </div>
+    </section>
+
+    <!-- Waitlist -->
+    <section class="section" id="waitlist">
+      <div class="container">
+        <div class="cta-band" data-reveal="scale">
+          <p class="eyebrow">Private beta</p>
+          <h2 class="headline">Ask Meridian is opening <em>slowly</em>.</h2>
+          <p class="lead cta-band__lead">We onboard teams in small batches so every workspace gets set up properly. Leave your email and we'll send an invite — usually within two weeks.</p>
+          <form class="form form--inline" data-waitlist-form novalidate style="width:100%; max-width:34rem; justify-content:center;">
+            <div class="field">
+              <label class="sr-only" for="waitlist-email">Work email</label>
+              <input class="input" id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <button class="btn btn--primary btn--lg" type="submit">Join the waitlist</button>
+          </form>
+          <p class="caption" data-waitlist-error hidden style="margin:10px 0 0">Enter a valid email — e.g. you@company.com.</p>
+          <p class="caption" style="margin:var(--sp-3) 0 0"><span data-live="waitlist">—</span> teams on the waitlist · <span data-live-delta="waitlist">—</span></p>
+          <div data-waitlist-result hidden style="max-width:34rem;margin:0 auto;">
+            <p class="headline" style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 var(--sp-2)">You're #<span data-waitlist-pos>—</span> in line.</p>
+            <p class="lead" style="margin:0">We'll email <strong data-waitlist-email>—</strong> when your invite is ready.</p>
           </div>
         </div>
       </div>
@@ -484,10 +517,10 @@
         <div class="cta-band cta-band--invert" data-reveal="scale">
           <p class="eyebrow">Free plan</p>
           <h2 class="headline">Ship your next release with <em>eyes open</em>.</h2>
-          <p class="lead cta-band__lead">Free for 5,000 events a month. No card, no call — connect your app and see the first chart in two minutes.</p>
+          <p class="lead cta-band__lead">Free for 5,000 events a month, no card. While Ask Meridian is in beta, new workspaces join from the waitlist.</p>
           <div class="hero__actions" style="justify-content:center;">
-            <a class="btn btn--primary btn--lg" href="#pricing">Start for free<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn--secondary btn--lg" href="#">Talk to sales</a>
+            <a class="btn btn--primary btn--lg" href="#waitlist">Join the waitlist<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary btn--lg" href="#pricing">See pricing</a>
           </div>
         </div>
       </div>
@@ -559,7 +592,41 @@
   <div class="grain" aria-hidden="true"></div>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    if (window.MeridianDemo) window.MeridianDemo.mountAsk(document.querySelector('[data-ask-root]'));
+    var M = window.MeridianDemo; if (!M) return;
+    M.mountAsk(document.querySelector('[data-ask-root]'));
+    var m = M.metrics, f = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var set = function (sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; };
+    var dlt = function (x) { return (x >= 0 ? '▲ +' : '▼ −') + (Math.abs(x) * 100).toFixed(1) + '%'; };
+    set('[data-live="dau"]', f(m.dau)); set('[data-live-delta="dau"]', dlt(m.dauDelta) + ' vs last week');
+    set('[data-live="signups"]', f(m.signups7)); set('[data-live-delta="signups"]', dlt(m.signupsDelta) + ' vs prior week');
+    set('[data-live="activation"]', (m.activation * 100).toFixed(1) + '%'); set('[data-live-delta="activation"]', dlt(m.activationDelta) + ' vs prior week');
+    set('[data-live="mrr"]', '$' + f(m.mrr)); set('[data-live-delta="mrr"]', '▲ +4.8% MoM · 7,420 seats');
+    set('[data-live="waitlist"]', f(m.waitlist.total)); set('[data-live-delta="waitlist"]', '+' + f(m.waitlist.thisWeek) + ' this week');
+    var pl = document.querySelector('[data-live-line="pricing"]');
+    if (pl) pl.textContent = 'From the demo workspace: $' + f(m.mrr) + ' MRR across 7,420 Scale seats and 36 Enterprise accounts.';
+
+    var form = document.querySelector('[data-waitlist-form]');
+    if (!form) return;
+    var box = document.querySelector('[data-waitlist-result]'), email = form.querySelector('input[type=email]'), err = document.querySelector('[data-waitlist-error]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (email.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        email.setAttribute('aria-invalid', 'true'); if (err) err.hidden = false; email.focus(); return;
+      }
+      email.removeAttribute('aria-invalid'); if (err) err.hidden = true;
+      var pos = m.waitlist.total + 1;
+      try {
+        var list = JSON.parse(localStorage.getItem('meridian-waitlist') || '[]');
+        var key = v.toLowerCase();
+        if (list.indexOf(key) < 0) list.push(key);
+        localStorage.setItem('meridian-waitlist', JSON.stringify(list));
+        pos = m.waitlist.total + list.length;
+      } catch (e2) {}
+      form.hidden = true;
+      if (box) { box.hidden = false; box.querySelector('[data-waitlist-pos]').textContent = f(pos); box.querySelector('[data-waitlist-email]').textContent = v; }
+      set('[data-live="waitlist"]', f(m.waitlist.total + 1));
+    });
   });
 </script>
 </body>
