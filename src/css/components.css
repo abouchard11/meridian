@@ -1,0 +1,2626 @@
+/* ==========================================================================
+   Armature — components.css  (Builder B)
+   CONTRACT.md §3.2: buttons, badges, cards, bento, nav, footer, hero, logos,
+   split, stats, quote, pricing, faq, tabs, forms, cta-band, window, stage,
+   code, table, docs, swatches, theme-toggle icons, callout.
+   Tokens only — var(...) and color-mix(in srgb, ...). No hard-coded brand hex.
+   Plain CSS, no nesting. Cascade: tokens → base → components → effects.
+   @keyframes pulse lives in effects.css and is referenced, not redefined.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  padding: 0.8em 1.25em;
+  border: 0;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  box-shadow: var(--btn-primary-shadow);
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    filter var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.975);
+}
+
+.btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+.btn--primary:hover {
+  color: var(--btn-primary-ink);
+  filter: brightness(1.06);
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  filter: none;
+  opacity: 0.9;
+}
+
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-ink);
+  box-shadow: inset 0 0 0 1px var(--btn-secondary-line);
+}
+
+.btn--secondary:hover {
+  color: var(--btn-secondary-ink);
+  background-image: linear-gradient(var(--overlay), var(--overlay));
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--btn-ghost-ink);
+  padding-inline: 0.6em;
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 0.4em;
+}
+
+.btn--sm {
+  font-size: var(--text-sm);
+  padding: 0.55em 1em;
+}
+
+.btn--lg {
+  font-size: var(--text-lg);
+  padding: 1em 1.6em;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--icon {
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0;
+  border-radius: var(--radius-full);
+  flex: none;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+.btn[disabled]:hover,
+.btn[aria-disabled="true"]:hover {
+  filter: none;
+}
+
+.btn[disabled]:active,
+.btn[aria-disabled="true"]:active {
+  transform: none;
+}
+
+.btn .icon {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.btn:hover .icon--arrow {
+  transform: translateX(3px);
+}
+
+/* Square icon button — theme toggle, nav toggle, copy, socials. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--overlay);
+  color: var(--ink);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   2. Badges
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 0.38em 0.75em;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+}
+
+.badge--accent {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-hi);
+  flex: none;
+}
+
+/* References @keyframes pulse (effects.css). */
+.badge__dot--pulse {
+  animation: pulse 2.4s var(--ease-in-out) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   3. Cards
+   -------------------------------------------------------------------------- */
+.card {
+  position: relative;
+  display: flow-root;
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    box-shadow var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out),
+    background var(--dur-3) var(--ease-out);
+}
+
+.card:not(.card--spotlight):hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card--pad-lg {
+  padding: clamp(1.75rem, 3vw, var(--sp-10));
+}
+
+.card--flat {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.card--invert {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.card--invert .card__text,
+.card--invert .muted {
+  color: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.card--invert .card__icon {
+  background: color-mix(in srgb, var(--bg) 10%, transparent);
+  color: var(--bg);
+}
+
+.card--invert .card__meta {
+  color: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+/* Spotlight: radial accent wash (::before) + masked hairline border (::after).
+   JS [data-spotlight] writes --mx / --my in px; defaults sit at the centre. */
+.card--spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent-hi) 16%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.card--spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-hi),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.card--spotlight:hover::before,
+.card--spotlight:hover::after {
+  opacity: 1;
+}
+
+.card--spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 1.1rem;
+  margin-bottom: var(--sp-4);
+}
+
+.card__title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 0.4em;
+}
+
+.card__text {
+  font-size: var(--text-base);
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 46ch;
+}
+
+.card__meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Bento grid
+   -------------------------------------------------------------------------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.bento__item {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.bento__item--wide {
+  grid-column: span 6;
+}
+
+.bento__item--full {
+  grid-column: span 12;
+}
+
+.bento__item--tall {
+  grid-row: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   5. Site navigation
+   -------------------------------------------------------------------------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.site-nav.is-scrolled {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  height: var(--nav-h);
+  transition: height var(--dur-2) var(--ease-out);
+}
+
+.site-nav.is-scrolled .nav {
+  height: 3.25rem;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+
+.nav__brand:hover {
+  color: var(--ink);
+}
+
+.nav__mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: block;
+}
+
+/* Optional brand qualifier (e.g. a version tag). Kept legible so a page that
+   wraps its whole wordmark in a span still reads as the brand. */
+.nav__brand span {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link {
+  padding: 0.6em 0.75em;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--ink);
+  background: var(--overlay);
+}
+
+.nav__link[aria-current="page"],
+.nav__link.is-active {
+  color: var(--ink);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Mobile toggle: two bars → X when aria-expanded="true". */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+
+.nav__toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] span:nth-child(2) {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+/* Mobile dropdown panel. */
+.nav__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--gutter) var(--sp-6);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  max-height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+}
+
+.nav__panel.is-open {
+  display: flex;
+}
+
+.nav__panel .nav__link {
+  padding: 0.85em 0.5em;
+  font-size: var(--text-lg);
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__panel .nav__link:last-child {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Site footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+  margin-top: var(--section-y);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--sp-10) var(--sp-8);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  max-width: 22rem;
+}
+
+.footer__about {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.footer__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  margin: 0 0 0.5em;
+  line-height: 1.4;
+}
+
+.footer__col a {
+  color: var(--ink-2);
+  text-decoration: none;
+  width: fit-content;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.footer__col a:hover {
+  color: var(--ink);
+}
+
+.socials {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.socials .icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.footer__bottom a {
+  color: var(--ink-2);
+}
+
+.footer__bottom a:hover {
+  color: var(--ink);
+}
+
+.footer__wordmark {
+  display: block;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(4.5rem, 17.5vw, 15rem);
+  line-height: 0.78;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  opacity: 0.08;
+  margin-bottom: -0.16em;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-top: clamp(3.5rem, 8vw, 6.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero__title {
+  margin: 0;
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  display: flex;
+  gap: 0.75em;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+}
+
+.hero__visual {
+  position: relative;
+  min-width: 0;
+}
+
+.hero--center .hero__inner {
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.hero--center .hero__copy {
+  align-items: center;
+}
+
+.hero--center .hero__lead {
+  margin-inline: auto;
+}
+
+.hero--center .hero__actions {
+  justify-content: center;
+}
+
+.hero--center .hero__meta {
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. Logos / client strip
+   -------------------------------------------------------------------------- */
+.logos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.logos__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  text-align: center;
+  margin: 0;
+}
+
+.logos__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  opacity: 0.62;
+  white-space: nowrap;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.logos__item:hover {
+  opacity: 1;
+}
+
+.logos__item .icon {
+  color: var(--accent-text);
+}
+
+/* --------------------------------------------------------------------------
+   9. Split (two-column feature)
+   -------------------------------------------------------------------------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.split--flip > :first-child {
+  order: 2;
+}
+
+.split--sticky .split__media {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  align-self: start;
+}
+
+.split__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.split__media {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Stats
+   -------------------------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--sp-6);
+  padding-block: var(--sp-8);
+  border-block: 1px solid var(--line);
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  min-width: 0;
+}
+
+.stat__value {
+  font-size: var(--text-5xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  color: var(--ink);
+}
+
+.stat__label {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 24ch;
+}
+
+/* --------------------------------------------------------------------------
+   11. Quote
+   -------------------------------------------------------------------------- */
+.quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  max-width: 52rem;
+}
+
+.quote__text {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.quote__author {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.quote__author strong {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 0.4em;
+}
+
+/* --------------------------------------------------------------------------
+   12. Pricing
+   -------------------------------------------------------------------------- */
+.pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.pricing__head {
+  display: flex;
+  justify-content: center;
+}
+
+.pricing__toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.pricing__opt {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-3);
+  padding: 0.55em 1em;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  white-space: nowrap;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.pricing__opt:hover {
+  color: var(--ink);
+}
+
+.pricing__opt.is-active,
+.pricing__opt[aria-pressed="true"] {
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.pricing__note {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  align-items: stretch;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 2.5vw, var(--sp-8));
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  min-width: 0;
+}
+
+.price-card__name {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: inherit;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.price-card__badge {
+  position: absolute;
+  top: -12px;
+  right: var(--sp-6);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.price__currency {
+  font-size: 1.4rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.price__amount {
+  font-size: clamp(2.75rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.price__amount--text {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+}
+
+.price__per {
+  color: inherit;
+  opacity: 0.6;
+  font-size: var(--text-sm);
+}
+
+.price-card__desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.price-card .check-list {
+  margin-top: 0;
+  flex: 1;
+}
+
+.price-card .check-list li:first-child {
+  margin-top: 0;
+}
+
+.price-card .check-list li:last-child {
+  margin-bottom: 0;
+}
+
+.price-card__cta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.price-card--featured {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.price-card--featured .price-card__desc,
+.price-card--featured .price-card__list {
+  color: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+.price-card--featured .check-list li {
+  color: inherit;
+}
+
+.price-card--featured .check-list li::before {
+  background: var(--bg);
+}
+
+.price-card--featured .btn--secondary {
+  background: transparent;
+  color: var(--bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 24%, transparent);
+}
+
+.price-card--featured .btn--secondary:hover {
+  color: var(--bg);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--bg) 8%, transparent),
+    color-mix(in srgb, var(--bg) 8%, transparent)
+  );
+}
+
+.price-card--featured .btn--primary {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.price-card--featured .btn--primary:hover {
+  color: var(--ink);
+}
+
+/* The featured badge straddles the card's top edge (top: -12px), so it uses a
+   solid accent fill that reads over both the page and the ink card. */
+.price-card--featured .badge--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 16%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   13. FAQ / accordion (details > summary)
+   -------------------------------------------------------------------------- */
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-4);
+  cursor: pointer;
+  list-style: none;
+  padding: 1.15rem 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__q::marker {
+  content: "";
+}
+
+.faq__icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  flex: none;
+  color: var(--ink-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq__q:hover .faq__icon {
+  color: var(--ink);
+}
+
+details[open] > .faq__q .faq__icon::after,
+details[open] .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+details[open] .faq__icon {
+  color: var(--ink);
+}
+
+.faq__a {
+  padding-bottom: 1.25rem;
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+.faq__a p {
+  margin: 0;
+}
+
+.faq__a p + p {
+  margin-top: 0.75em;
+}
+
+details[open] .faq__a {
+  animation: faq-in var(--dur-3) var(--ease-out);
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Tabs
+   -------------------------------------------------------------------------- */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.tabs__list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--line);
+  align-self: flex-start;
+}
+
+.tabs__btn {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-3);
+  padding: 0.55em 1em;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.tabs__btn:hover {
+  color: var(--ink);
+}
+
+.tabs__btn.is-active,
+.tabs__btn[aria-selected="true"] {
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.tabs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.tabs__panel[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   15. Forms
+   -------------------------------------------------------------------------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 26rem;
+}
+
+.form--inline {
+  flex-direction: row;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  max-width: 32rem;
+}
+
+.form--inline .field {
+  flex: 1 1 12rem;
+}
+
+.form--inline .btn {
+  flex: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: 0;
+  flex: 1;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.input {
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: var(--bg-elev);
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0.8em 1.1em;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  width: 100%;
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--accent-hi), 0 0 0 4px var(--accent-soft);
+}
+
+textarea.input {
+  border-radius: var(--radius-lg);
+  min-height: 7rem;
+  resize: vertical;
+}
+
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5em;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+    linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 1.3rem) 55%, calc(100% - 1.05rem) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   16. CTA band
+   -------------------------------------------------------------------------- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-2xl);
+  padding: clamp(3.25rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+  background: var(--surface-2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.cta-band > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-band__lead {
+  margin-inline: auto;
+}
+
+.cta-band--invert {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-band--invert .lead,
+.cta-band--invert .eyebrow {
+  color: color-mix(in srgb, var(--bg) 66%, transparent);
+}
+
+.cta-band--invert .btn--primary {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.cta-band--invert .btn--primary:hover {
+  color: var(--ink);
+}
+
+.cta-band--invert .btn--secondary {
+  background: transparent;
+  color: var(--bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 26%, transparent);
+}
+
+.cta-band--invert .btn--secondary:hover {
+  color: var(--bg);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--bg) 8%, transparent),
+    color-mix(in srgb, var(--bg) 8%, transparent)
+  );
+}
+
+/* --------------------------------------------------------------------------
+   17. Window — CSS browser mock
+   -------------------------------------------------------------------------- */
+.window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 2.25rem;
+  padding-inline: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-elev) 70%, var(--surface-2));
+  flex: none;
+}
+
+.window__dots {
+  display: inline-flex;
+  gap: 6px;
+  flex: none;
+}
+
+.window__dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--ink-3);
+  opacity: 0.35;
+}
+
+.window__url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  padding: 0.2em 0.7em;
+  border-radius: var(--radius-full);
+  margin-inline: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+.window__body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: var(--bg);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   18. Stage — component demo surface
+   -------------------------------------------------------------------------- */
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, var(--sp-8));
+  background: var(--bg-elev);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.stage--column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.stage--plain {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   19. Code
+   -------------------------------------------------------------------------- */
+.code {
+  position: relative;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  text-align: left;
+  min-width: 0;
+}
+
+.code__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.5em 0.9em;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.code__copy,
+.code .icon-btn {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.7rem;
+}
+
+.code pre {
+  margin: 0;
+  padding: 1em 1.1em;
+  overflow-x: auto;
+  font: inherit;
+  line-height: inherit;
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+/* Reset the inline-code look from base.css inside a code block. */
+.code code {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  white-space: pre;
+}
+
+/* --------------------------------------------------------------------------
+   20. Table
+   -------------------------------------------------------------------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding: 0.75em 0.75em 0.75em 0;
+  border-bottom: 1px solid var(--line-2);
+  vertical-align: bottom;
+}
+
+.table td {
+  padding: 0.8em 0.75em 0.8em 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.table td:first-child {
+  color: var(--ink);
+}
+
+.table code {
+  white-space: nowrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   21. Docs layout
+   -------------------------------------------------------------------------- */
+.docs {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.docs__nav {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.docs__nav .footer__label {
+  margin-bottom: var(--sp-3);
+}
+
+.docs__nav a {
+  color: var(--ink-3);
+  text-decoration: none;
+  padding: 0.45em 0.7em;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+
+.docs__nav a:hover {
+  color: var(--ink);
+  background: var(--overlay);
+}
+
+.docs__nav a.is-active,
+.docs__nav a[aria-current="true"] {
+  color: var(--ink);
+  border-left-color: var(--accent-hi);
+  background: transparent;
+}
+
+.docs__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.docs__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  scroll-margin-top: calc(var(--nav-h) + 2rem);
+  min-width: 0;
+}
+
+.docs__content .headline {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.docs__content .title {
+  font-size: 1.2rem;
+}
+
+.docs__lede {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   22. Swatches — accent picker
+   -------------------------------------------------------------------------- */
+.swatches {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+  position: relative;
+  flex: none;
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch.is-active,
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   23. Theme-toggle icons
+   -------------------------------------------------------------------------- */
+.icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .icon--moon {
+  display: inline-block;
+}
+
+[data-theme="dark"] .icon--sun {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   24. Callout — docs note box
+   -------------------------------------------------------------------------- */
+.callout {
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.callout strong {
+  color: var(--ink);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.callout p + p {
+  margin-top: 0.5em;
+}
+
+/* --------------------------------------------------------------------------
+   25. Chart / bars — CSS-only bar series (scoreboards, 7-day activity)
+   .bar takes --v: 0..1; optional data-value shows a tooltip on hover.
+   -------------------------------------------------------------------------- */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: 1.5rem;
+  min-width: 0;
+}
+
+.chart__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  height: 9rem;
+  padding: var(--sp-3) var(--sp-4) 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.bar {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar__fill {
+  display: block;
+  width: 100%;
+  height: calc(var(--v, 0) * 100%);
+  min-height: 2px;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background: color-mix(in srgb, var(--accent-hi) 78%, transparent);
+  transition:
+    height var(--dur-4) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+
+.bar--muted .bar__fill {
+  background: color-mix(in srgb, var(--ink-3) 45%, transparent);
+}
+
+.bar:hover .bar__fill {
+  background: var(--accent-hi);
+}
+
+.bar[data-value]::after {
+  content: attr(data-value);
+  position: absolute;
+  left: 50%;
+  top: -1.35rem;
+  transform: translate(-50%, 4px);
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+  z-index: 2;
+}
+
+.bar[data-value]:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.chart__axis {
+  display: flex;
+  gap: var(--sp-2);
+  padding-inline: var(--sp-4);
+}
+
+.chart__axis span {
+  flex: 1 1 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   26. Meter — usage / quota progress bar
+   .meter__fill takes --v: 0..1 (or set width directly).
+   -------------------------------------------------------------------------- */
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.meter__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.meter__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--v, 0) * 100%);
+  border-radius: inherit;
+  background: var(--accent-hi);
+  transition: width var(--dur-4) var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   27. Delta — up/down change indicator (pair with .stat or .table cells)
+   -------------------------------------------------------------------------- */
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.65em;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.delta--up {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.delta--down {
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   28. Compare — before / after panel (reports, results, pricing proofs)
+   -------------------------------------------------------------------------- */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-6);
+}
+
+.compare__side + .compare__side {
+  border-left: 1px solid var(--line);
+}
+
+.compare__side--after {
+  background: var(--accent-soft);
+}
+
+.compare__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.compare__value {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.compare__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 34ch;
+}
+
+/* --------------------------------------------------------------------------
+   29. Commerce — product card, filter chips, qty stepper, drawer, toast
+   -------------------------------------------------------------------------- */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-elev);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.product-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.03);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--sp-5);
+}
+
+.product-card__name {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.product-card__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.product-card__price {
+  margin: 0.3rem 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.product-card--sold .product-card__media img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* Filter chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip {
+  appearance: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  padding: 0.55em 1em;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.chip:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+
+.chip[aria-pressed="true"],
+.chip.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  box-shadow: none;
+}
+
+/* Quantity stepper */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  overflow: hidden;
+}
+
+.qty button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--dur-1) var(--ease-out),
+    background var(--dur-1) var(--ease-out);
+}
+
+.qty button:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.qty output {
+  min-width: 2rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Slide-over drawer (bag, filters, detail panel) */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) * 2);
+  display: flex;
+  justify-content: flex-end;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 45%, #000);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.drawer__panel {
+  position: relative;
+  width: min(26rem, 100vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer.is-open .drawer__scrim {
+  opacity: 1;
+}
+
+.drawer.is-open .drawer__panel {
+  transform: none;
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer__title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+.drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.drawer__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+/* Toast */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: var(--sp-6);
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.65em 1.1em;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   30. Chat — conversation bubbles for product mocks
+   -------------------------------------------------------------------------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.chat__msg {
+  align-self: flex-start;
+  max-width: 78%;
+  margin: 0;
+  padding: 0.7em 0.95em;
+  border-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-xs);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.chat__msg--me {
+  align-self: flex-end;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.chat__meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   31. Responsive
+   -------------------------------------------------------------------------- */
+
+/* ≤1100 — tighten the docs rail and hero gap before the phone layouts. */
+@media (max-width: 1100px) {
+  .docs {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .hero__inner {
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+/* ≤900 — hero stacks, pricing goes single column, docs rail becomes a row. */
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__copy {
+    order: 1;
+  }
+
+  .hero__visual {
+    order: 2;
+  }
+
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .docs {
+    grid-template-columns: 1fr;
+  }
+
+  .docs__nav {
+    position: static;
+    top: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    padding-bottom: var(--sp-2);
+  }
+
+  .docs__nav .footer__label {
+    flex-basis: 100%;
+    margin-bottom: 0.35rem;
+  }
+
+  .docs__nav a {
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.4em 0.6em;
+  }
+
+  .docs__nav a.is-active,
+  .docs__nav a[aria-current="true"] {
+    border-color: transparent;
+    border-bottom-color: var(--accent-hi);
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-8) var(--sp-6);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+    max-width: 26rem;
+  }
+}
+
+/* The mobile panel only exists below 861px (matches the toggle breakpoint). */
+@media (min-width: 861px) {
+  .nav__panel,
+  .nav__panel.is-open {
+    display: none;
+  }
+}
+
+/* ≤860 — nav collapses to toggle + panel; split stacks; sticky turns off. */
+@media (max-width: 860px) {
+  .nav {
+    gap: var(--sp-3);
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split--flip > :first-child {
+    order: 0;
+  }
+
+  .split--sticky .split__media {
+    position: static;
+    top: auto;
+  }
+}
+
+/* ≤840 — bento: default items halve, wide/full go the distance. */
+@media (max-width: 840px) {
+  .bento__item {
+    grid-column: span 6;
+  }
+
+  .bento__item--wide,
+  .bento__item--full {
+    grid-column: span 12;
+  }
+}
+
+/* ≤760 — small-screen spacing trims. */
+@media (max-width: 760px) {
+  .hero__actions {
+    gap: var(--sp-2);
+  }
+
+  .quote__author {
+    flex-wrap: wrap;
+  }
+
+  .price-card__badge {
+    right: var(--sp-4);
+  }
+
+  .cta-band {
+    border-radius: var(--radius-xl);
+  }
+
+  .footer__bottom {
+    gap: var(--sp-2) var(--sp-4);
+  }
+}
+
+/* ≤560 — phones: everything single column. */
+@media (max-width: 560px) {
+  .bento__item,
+  .bento__item--wide,
+  .bento__item--full {
+    grid-column: span 12;
+  }
+
+  .bento__item {
+    min-height: 0;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form--inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form--inline .btn {
+    width: 100%;
+  }
+
+  .pricing__toggle {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pricing__grid {
+    max-width: none;
+  }
+
+  .faq__q {
+    font-size: 1.05rem;
+    gap: var(--sp-3);
+  }
+
+  .cta-band {
+    padding: clamp(2.5rem, 9vw, 3.5rem) var(--sp-4);
+  }
+
+  .stage {
+    border-radius: var(--radius-lg);
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6) var(--sp-4);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+
+  .docs {
+    padding-top: var(--sp-6);
+    gap: var(--sp-6);
+  }
+
+  .docs__content {
+    gap: var(--sp-6);
+  }
+}
+
+/* ≤560 — touch targets and phone refinements (min 36–40px pills, bigger swatches, trimmed mocks). */
+@media (max-width: 560px) {
+  .nav .btn {
+    min-height: 2.5rem;
+    padding-block: 0.7em;
+  }
+
+  .site-nav .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .nav__brand {
+    padding-block: 0.45em;
+  }
+
+  .swatch {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .tabs__btn,
+  .pricing__opt {
+    min-height: 2.25rem;
+  }
+
+  .footer__col {
+    gap: 0.2em;
+  }
+
+  .footer__col a {
+    padding-block: 0.4em;
+  }
+
+  .code .icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .docs__nav a {
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mock-extra {
+    display: none;
+  }
+
+  .window--dash .window__body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+
+  .window--dash .dash-side {
+    display: none !important;
+  }
+
+  .form--inline .field {
+    flex: 0 0 auto;
+  }
+}
+
+/* ≤560 — new components: stack compare, trim charts, bigger touch chips. */
+@media (max-width: 560px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+
+  .compare__side + .compare__side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .chart__plot {
+    height: 7rem;
+    gap: var(--sp-1);
+  }
+
+  .bar[data-value]::after {
+    display: none;
+  }
+
+  .chip {
+    min-height: 2.25rem;
+  }
+
+  .product-card__body {
+    padding: var(--sp-4);
+  }
+
+  .qty button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

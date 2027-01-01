@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Armature — tokens.css
+   Design tokens only (custom properties + color-scheme). No rules.
+   Order: :root primitives → accent palettes → theme light (:root default)
+   → theme dark. Accent blocks come before theme blocks per contract.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts & type scale
+   -------------------------------------------------------------------------- */
+:root {
+  --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12 — mono labels */
+  --text-sm: 0.8125rem;  /* 13 — captions */
+  --text-base: 0.9375rem;/* 15 — body */
+  --text-lg: 1.0625rem;  /* 17 — lede on small screens */
+  --text-xl: 1.25rem;    /* 20 — lead */
+  --text-2xl: 1.625rem;  /* 26 — card titles, quote */
+  --text-3xl: 2.25rem;   /* 36 — section subtitles */
+  --text-4xl: clamp(2.25rem, 4.2vw, 3.25rem);   /* 36 → 52 — section headlines */
+  --text-5xl: clamp(3rem, 6vw, 5rem);           /* 48 → 80 — stats, big statements */
+  --text-display: clamp(3.1rem, 8vw, 7.5rem);   /* 50 → 120 — hero */
+
+  --leading-none: 1;
+  --leading-tight: 1.04;
+  --leading-snug: 1.22;
+  --leading-normal: 1.55;
+
+  --tracking-display: -0.04em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.09em;
+}
+
+/* --------------------------------------------------------------------------
+   2. Space, layout, radius, motion, z
+   -------------------------------------------------------------------------- */
+:root {
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container: 72rem;
+  --container-wide: 82rem;
+  --container-narrow: 46rem;
+  --nav-h: 4rem; /* condensed: 3.25rem */
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+  --radius-card: var(--radius-lg);
+  --radius-btn: var(--radius-full);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  --dur-4: 640ms;
+  --dur-5: 1000ms;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-nav: 1000;
+  --z-progress: 1100;
+  --z-toast: 3000;
+}
+
+/* --------------------------------------------------------------------------
+   3. Accent palettes (plain attribute selectors — a swatch can carry one)
+      :root default = iris (duplicated below).
+   -------------------------------------------------------------------------- */
+:root {
+  --accent: #5B66D6;
+  --accent-ink: #FFFFFF;
+  --accent-600: #4C56C8;
+  --accent-bright: #8E97FF;
+}
+
+[data-accent="iris"]   { --accent: #5B66D6; --accent-ink: #FFFFFF; --accent-600: #4C56C8; --accent-bright: #8E97FF; }
+[data-accent="ember"]  { --accent: #FF5A1F; --accent-ink: #FFFFFF; --accent-600: #C74210; --accent-bright: #FF7D4D; }
+[data-accent="citrus"] { --accent: #D9F24B; --accent-ink: #131408; --accent-600: #5E6B00; --accent-bright: #E4F222; }
+[data-accent="tide"]   { --accent: #1E9BEF; --accent-ink: #FFFFFF; --accent-600: #0A6FB5; --accent-bright: #5AC3FF; }
+[data-accent="moss"]   { --accent: #249257; --accent-ink: #FFFFFF; --accent-600: #186B40; --accent-bright: #5CE39A; }
+
+/* --------------------------------------------------------------------------
+   4. Theme — light (also :root defaults)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg: #F4F2EC;
+  --bg-elev: #FBFAF6;
+  --surface: #FBFAF6;
+  --surface-2: #EAE7DE;
+  --ink: #14130F;
+  --ink-2: #45433C;
+  --ink-3: #6F6C62;
+  --line: rgba(20,19,15,0.12);
+  --line-2: rgba(20,19,15,0.24);
+  --overlay: rgba(20,19,15,0.045);
+  --shadow-xs: 0 1px 2px rgba(20,19,15,.06);
+  --shadow-sm: 0 0 0 1px rgba(20,19,15,.07), 0 1px 2px rgba(20,19,15,.05);
+  --shadow-md: 0 0 0 1px rgba(20,19,15,.07), 0 2px 4px rgba(20,19,15,.04), 0 14px 32px -12px rgba(20,19,15,.16);
+  --shadow-lg: 0 0 0 1px rgba(20,19,15,.07), 0 4px 10px rgba(20,19,15,.05), 0 32px 72px -24px rgba(20,19,15,.28);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,.75);
+  --nav-bg: rgba(244,242,236,0.74);
+  --card-bg: var(--bg-elev);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-ink: var(--accent-ink);
+  --btn-primary-shadow: 0 1px 2px rgba(20,19,15,.22), inset 0 1px 0 rgba(255,255,255,.2);
+  --btn-secondary-bg: var(--bg-elev);
+  --btn-secondary-ink: var(--ink);
+  --btn-secondary-line: var(--line-2);
+  --btn-ghost-ink: var(--ink-2);
+  --accent-text: var(--accent-600);
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 34%, transparent);
+  --accent-hi: var(--accent);
+  --selection-bg: var(--ink);
+  --selection-ink: var(--bg);
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   5. Theme — dark
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg: #0A0A0B;
+  --bg-elev: #121214;
+  --surface: #121214;
+  --surface-2: #1A1A1D;
+  --ink: #F5F4F0;
+  --ink-2: #B7B5AD;
+  --ink-3: #7E7C74;
+  --line: rgba(255,255,255,0.10);
+  --line-2: rgba(255,255,255,0.22);
+  --overlay: rgba(255,255,255,0.055);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-sm: 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-md: 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.06), 0 18px 44px -18px rgba(0,0,0,.7);
+  --shadow-lg: 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.08), 0 40px 90px -28px rgba(0,0,0,.85);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,.07);
+  --nav-bg: rgba(10,10,11,0.7);
+  --card-bg: var(--bg-elev);
+  --btn-primary-bg: var(--ink);
+  --btn-primary-ink: var(--bg);
+  --btn-primary-shadow: 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 28px -10px rgba(0,0,0,.6);
+  --btn-secondary-bg: rgba(255,255,255,.06);
+  --btn-secondary-ink: var(--ink);
+  --btn-secondary-line: var(--line);
+  --btn-ghost-ink: var(--ink-2);
+  --accent-text: var(--accent-bright);
+  --accent-soft: color-mix(in srgb, var(--accent-bright) 14%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent-bright) 38%, transparent);
+  --accent-hi: var(--accent-bright);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--accent-ink);
+  color-scheme: dark;
+}
