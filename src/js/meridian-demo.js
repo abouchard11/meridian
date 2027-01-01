@@ -84,7 +84,7 @@
       };
     }
     if (/signup/.test(s)) {
-      return { title: 'Signups — last 7 days', value: fmt(last7), delta: signed(metrics.signupsDelta), body: 'That is ' + (metrics.signupsDelta < 0 ? 'down' : 'up') + ' ' + Math.abs(metrics.signupsDelta * 100).toFixed(1) + '% on the week before. The 14-week trend is below.', chart: { label: 'Weekly signups — last 12 weeks', values: weeklySignups }, followups: ['Why did signups drop?', 'What is our activation rate?'] };
+      return { title: 'Signups — last 7 days', value: fmt(last7), delta: signed(metrics.signupsDelta), body: 'That is ' + (metrics.signupsDelta < 0 ? 'down' : 'up') + ' ' + Math.abs(metrics.signupsDelta * 100).toFixed(1) + '% on the week before. The 12-week trend is below.', chart: { label: 'Weekly signups — last 12 weeks', values: weeklySignups }, followups: ['Why did signups drop?', 'What is our activation rate?'] };
     }
     if (/activation|activat/.test(s)) {
       return { title: 'Activation rate — last 7 days', value: pct(actNow), delta: signed(metrics.activationDelta), body: 'Share of new workspaces that reach the first dashboard within 24 hours. Flat for a month; the drop is in workspaces created on mobile.', chart: { label: 'Activation — weekly average', values: days.slice(-70).filter(function (_, i) { return i % 7 === 0; }).map(function (d) { return d.activation; }) }, followups: ['What is our trial-to-paid conversion?', 'How many active users this week?'] };
