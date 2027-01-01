@@ -472,7 +472,7 @@
           <p class="caption" style="margin:var(--sp-3) 0 0"><span data-live="waitlist">—</span> teams on the waitlist · <span data-live-delta="waitlist">—</span></p>
           <div data-waitlist-result hidden style="max-width:34rem;margin:0 auto;">
             <p class="headline" style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 var(--sp-2)">You're #<span data-waitlist-pos>—</span> in line.</p>
-            <p class="lead" style="margin:0">We'll email <strong data-waitlist-email>—</strong> when your invite is ready.</p>
+            <p class="lead" style="margin:0" data-waitlist-lead>We'll email you when your invite is ready.</p>
           </div>
         </div>
       </div>
@@ -605,27 +605,40 @@
     var pl = document.querySelector('[data-live-line="pricing"]');
     if (pl) pl.textContent = 'From the demo workspace: $' + f(m.mrr) + ' MRR across 7,420 Scale seats and 36 Enterprise accounts.';
 
+    // queue size from the endpoint: base + real signups in the sheet
+    var refreshCount = function () {
+      fetch('/api/waitlist').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (j && typeof j.count === 'number') set('[data-live="waitlist"]', f(j.count));
+      }).catch(function () {});
+    };
+    refreshCount();
+
     var form = document.querySelector('[data-waitlist-form]');
     if (!form) return;
-    var box = document.querySelector('[data-waitlist-result]'), email = form.querySelector('input[type=email]'), err = document.querySelector('[data-waitlist-error]');
+    var box = document.querySelector('[data-waitlist-result]'), email = form.querySelector('input[type=email]');
+    var err = document.querySelector('[data-waitlist-error]'), btn = form.querySelector('button[type=submit]');
+    var fail = function (msg) { if (err) { err.textContent = msg; err.hidden = false; } };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = (email.value || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
-        email.setAttribute('aria-invalid', 'true'); if (err) err.hidden = false; email.focus(); return;
-      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { email.setAttribute('aria-invalid', 'true'); fail('Enter a valid email — e.g. you@company.com.'); email.focus(); return; }
       email.removeAttribute('aria-invalid'); if (err) err.hidden = true;
-      var pos = m.waitlist.total + 1;
-      try {
-        var list = JSON.parse(localStorage.getItem('meridian-waitlist') || '[]');
-        var key = v.toLowerCase();
-        if (list.indexOf(key) < 0) list.push(key);
-        localStorage.setItem('meridian-waitlist', JSON.stringify(list));
-        pos = m.waitlist.total + list.length;
-      } catch (e2) {}
-      form.hidden = true;
-      if (box) { box.hidden = false; box.querySelector('[data-waitlist-pos]').textContent = f(pos); box.querySelector('[data-waitlist-email]').textContent = v; }
-      set('[data-live="waitlist"]', f(m.waitlist.total + 1));
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Joining…'; }
+      fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, source: 'landing' }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok, j: j || {} }; }); })
+        .then(function (x) {
+          if (!x.ok) throw new Error(x.j.error || 'failed');
+          form.hidden = true;
+          if (box) {
+            box.hidden = false;
+            box.querySelector('[data-waitlist-pos]').textContent = f(x.j.position);
+            var lead = box.querySelector('[data-waitlist-lead]');
+            if (lead) lead.textContent = x.j.already ? "You're already in line — we have your address." : "We'll email " + v + " when your invite is ready.";
+          }
+          refreshCount();
+        })
+        .catch(function () { if (btn) { btn.disabled = false; btn.textContent = label; } fail("Couldn't reach the waitlist — please try again."); });
     });
   });
 </script>
