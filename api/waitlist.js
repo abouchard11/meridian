@@ -104,7 +104,7 @@ function confirmation(email, pos) {
     `What happens next:`,
     `  1. We set up a workspace with your sample data.`,
     `  2. We email this address the moment it's ready.`,
-    `  3. You paste one line of SDK and ask your first question.`,
+    `  3. You paste one line of SDK code and ask your first question.`,
     '',
     `Try the live demo: ${SITE}/app.html`,
     '',
@@ -123,7 +123,7 @@ function confirmation(email, pos) {
 <strong style="color:#14130F;">What happens next</strong><br>
 1. We set up a workspace with your sample data.<br>
 2. We email this address the moment it's ready.<br>
-3. You paste one line of SDK and ask your first question.
+3. You paste one line of SDK code and ask your first question.
 </td></tr>
 <tr><td style="padding-top:26px;"><a href="${SITE}/app.html" style="display:inline-block;background:#5B66D6;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;">Try the live demo</a></td></tr>
 <tr><td style="padding-top:30px;font-size:12px;line-height:1.6;color:#85826f;">You joined the waitlist at <a href="${SITE}" style="color:#4C56C8;">${SITE.replace(/^https:\/\//, '')}</a>. Reply to this email if you'd rather not hear from us.</td></tr>

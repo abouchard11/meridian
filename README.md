@@ -33,6 +33,21 @@ python3 -m http.server 4173     # from this folder
 
 Answers are computed in the browser from the same data the KPI cards read — no network, no keys. The data is a **sample**, labelled as such on the page.
 
+## Waitlist
+
+The waitlist band on `index.html` posts to **`/api/waitlist`** (`api/waitlist.js`, Vercel Node function):
+
+- `POST { email, source? }` → validates, appends a row to the **Meridian waitlist** Google Sheet
+  (`WAITLIST_SHEET_ID`, tab `Waitlist`: timestamp, email, position, source), replies `{ ok, position, already }`,
+  then sends through Gmail as `Meridian <alex@midnightdev.dev>`:
+  a confirmation email to the joiner ("You're #1,346 in line") and a one-line notification to `WAITLIST_NOTIFY`
+  (Reply-To = the joiner). Re-submitting the same email returns `already: true` with its position and sends nothing.
+- `GET /api/waitlist` → `{ count }` = 1,344 (the demo's base queue) + rows in the sheet. The landing page reads this
+  on load and after each join, so the "teams on the waitlist" line is real.
+- Env (Vercel production): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` (the Hermes Google
+  token for alex@midnightdev.dev — gmail.send + spreadsheets), `WAITLIST_SHEET_ID`, `WAITLIST_NOTIFY`, `WAITLIST_FROM`.
+- Runs locally only through `vercel dev`; a plain static server has no `/api`, so the form shows a retry error.
+
 ## Deploy
 
 Vercel project `meridian` (static, root directory = repo root) → https://meridian.midnightdev.dev
