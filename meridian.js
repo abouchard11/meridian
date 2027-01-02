@@ -6,7 +6,7 @@
   var script = document.currentScript;
   var site = (script && script.getAttribute('data-site')) || location.hostname.replace(/^www\./, '');
   var endpoint = (script && script.getAttribute('data-endpoint')) || 'https://meridian.midnightdev.dev/api/events';
-  var bot = /bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit/i.test(navigator.userAgent || '');
+  var bot = /bot|crawl|spider|slurp|lighthouse|facebookexternalhit/i.test(navigator.userAgent || '');
   var lastPath = null;
 
   function view() {
