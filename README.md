@@ -33,6 +33,23 @@ python3 -m http.server 4173     # from this folder
 
 Answers are computed in the browser from the same data the KPI cards read — no network, no keys. The data is a **sample**, labelled as such on the page.
 
+## Events (the SDK)
+
+`meridian.js` is the whole SDK: one script tag.
+
+```html
+<script src="https://meridian.midnightdev.dev/meridian.js" data-site="armature" defer></script>
+```
+
+- On load it sends a `page_view` (`site`, `path`, `referrer`, `ts`) to **`POST /api/events`**; SPA route changes
+  (`pushState`/`popstate`) send another. Explicit events: `window.meridian.track('cta_click', { label: 'pricing' })`.
+- `POST /api/events` (`api/events.js`) validates and appends rows to the same Google Sheet, tab `Events`
+  (timestamp, site, event, path, referrer, props). Accepts a single event or `{ events: [...] }` (≤ 20), text/plain or JSON, CORS `*`.
+- `GET /api/events` returns the live summary: `total`, plus per-site `total`, `last7`, `pageviews`, `pageviews7`,
+  `topPage`, `last` event time.
+- Hooked sites (`data-site`): `armature`, `meridian`, `evil-twin`, `asidebot`, `maison-diane`.
+- Env: same Google credentials as the waitlist; `EVENTS_SHEET_ID` optional (falls back to `WAITLIST_SHEET_ID`).
+
 ## Waitlist
 
 The waitlist band on `index.html` posts to **`/api/waitlist`** (`api/waitlist.js`, Vercel Node function):
